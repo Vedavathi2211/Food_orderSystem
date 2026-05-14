@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering System</title>
+    <link rel="stylesheet" href="../src/css/Food_order.css">
+</head>
+<body>
+
+    <header>
+        <h1>Online Food Ordering System</h1>
+        <button id="darkModeBtn">Toggle Dark Mode</button>
+    </header>
+
+    <section class="controls">
+        <input type="text" id="searchInput" placeholder="Search Food...">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Desserts">Desserts</option>
+        </select>
+
+        <select id="sortPrice">
+            <option value="default">Sort By</option>
+            <option value="low">Price Low to High</option>
+            <option value="high">Price High to Low</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Food Menu</h2>
+        <div id="foodContainer" class="food-container"></div>
+    </section>
+
+    <section>
+        <h2>Cart</h2>
+        <div id="cartContainer"></div>
+    </section>
+
+    <section class="coupon-section">
+        <input type="text" id="couponInput" placeholder="Enter Coupon Code">
+        <button id="applyCouponBtn">Apply Coupon</button>
+        <p id="couponList">
+    Available Coupons:
+    <br>
+    SAVE10 → Get 10% Discount
+    <br>
+    FLAT50 → Get ₹50 Discount
+</p>
+    </section>
+
+    <section class="bill-summary">
+        <h2>Bill Summary</h2>
+        <p>Subtotal: ₹<span id="subtotal">0</span></p>
+        <p>GST (18%): ₹<span id="gst">0</span></p>
+        <p>Discount: ₹<span id="discount">0</span></p>
+        <h3>Final Amount: ₹<span id="finalAmount">0</span></h3>
+    </section>
+
+    <section>
+        <h2>User Order Form</h2>
+
+        <form id="orderForm">
+            <input type="text" id="customerName" placeholder="Customer Name">
+            <small class="error" id="nameError"></small>
+
+            <input type="text" id="phoneNumber" placeholder="Phone Number">
+            <small class="error" id="phoneError"></small>
+
+            <textarea id="address" placeholder="Address"></textarea>
+            <small class="error" id="addressError"></small>
+
+            <select id="paymentMethod">
+                <option value="">Select Payment Method</option>
+                <option value="Cash On Delivery">Cash On Delivery</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+            </select>
+            <small class="error" id="paymentError"></small>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Order Tracker Dashboard</h2>
+        <p>Total Orders: <span id="totalOrders">0</span></p>
+        <p>Total Revenue: ₹<span id="totalRevenue">0</span></p>
+        <p>Most Ordered Item: <span id="mostOrdered">None</span></p>
+    </section>
+
+    <section>
+        <h2>Order History</h2>
+        <div id="orderHistory"></div>
+    </section>
+
+    <div id="toast"></div>
+
+    <script src="../src/script/Food_order.js"></script>
+</body>
+</html>
